@@ -1,0 +1,34 @@
+[project]
+name = "rural-greywater-hybrid-model"
+version = "1.0.0"
+description = "Constructed wetland first-order P-k-C* tank-in-series model vs simplified Activated Sludge Model (ASM1-lite) COD/NH4 removal simulator for rural greywater decentralization."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Anbuselvan", email = "25ch004-Anbu@users.noreply.github.com" }]
+dependencies = [
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+rural-greywater-hybrid-model = "greywater_hybrid.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/greywater_hybrid"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
